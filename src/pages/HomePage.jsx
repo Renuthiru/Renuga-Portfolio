@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { FiGithub, FiLinkedin, FiMail } from 'react-icons/fi'
+import { useState } from 'react'
 
 const skills = {
   programming: ['Python', 'HTML', 'CSS', 'React', 'JavaScript'],
@@ -48,6 +49,59 @@ const projects = [
 ]
 
 function HomePage() {
+  const [formData, setFormData] = useState({ name: '', email: '', message: '' })
+  const [formStatus, setFormStatus] = useState({ loading: false, message: '', error: false })
+
+  const handleInputChange = (event) => {
+    const { name, value } = event.target
+    setFormData((prev) => ({ ...prev, [name]: value }))
+  }
+
+  const handleSubmit = async (event) => {
+    event.preventDefault()
+    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
+      setFormStatus({ loading: false, message: 'Please fill all fields before sending.', error: true })
+      return
+    }
+
+    setFormStatus({ loading: true, message: '', error: false })
+
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/renugathiru08@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+          _subject: `New portfolio message from ${formData.name}`,
+          _template: 'table',
+          _captcha: 'false',
+        }),
+      })
+
+      if (!response.ok) {
+        throw new Error('Unable to send form')
+      }
+
+      setFormStatus({
+        loading: false,
+        message: 'Message sent successfully! Please check your inbox.',
+        error: false,
+      })
+      setFormData({ name: '', email: '', message: '' })
+    } catch {
+      setFormStatus({
+        loading: false,
+        message: 'Failed to send. Please try again in a moment.',
+        error: true,
+      })
+    }
+  }
+
   return (
     <main className="portfolio-root">
       <div className="site-shell">
@@ -62,9 +116,6 @@ function HomePage() {
             <a href="#projects">Projects</a>
             <a href="#contact">Contact</a>
           </nav>
-          <a className="hire-btn" href="#contact">
-            Hire Me
-          </a>
         </header>
 
         <section id="home" className="hero">
@@ -102,7 +153,6 @@ function HomePage() {
               <FiMail />
             </a>
           </div>
-          <div className="mouse-indicator" />
         </section>
 
         <section id="about" className="panel">
@@ -266,22 +316,48 @@ function HomePage() {
             Let&apos;s <span>Connect</span>
           </h2>
           <p className="contact-subtitle">Have a project in mind? Let&apos;s build something great together.</p>
-          <form className="contact-card" onSubmit={(event) => event.preventDefault()}>
+          <form className="contact-card" onSubmit={handleSubmit}>
             <div className="row">
               <label>
                 Name
-                <input type="text" placeholder="Your name" />
+                <input
+                  type="text"
+                  name="name"
+                  value={formData.name}
+                  onChange={handleInputChange}
+                  placeholder="Your name"
+                  required
+                />
               </label>
               <label>
                 Email
-                <input type="email" placeholder="your@email.com" />
+                <input
+                  type="email"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleInputChange}
+                  placeholder="your@email.com"
+                  required
+                />
               </label>
             </div>
             <label>
               Message
-              <textarea rows="6" placeholder="Tell me about your project..." />
+              <textarea
+                rows="6"
+                name="message"
+                value={formData.message}
+                onChange={handleInputChange}
+                placeholder="Tell me about your project..."
+                required
+              />
             </label>
-            <button type="submit">Send Message</button>
+            <button type="submit" disabled={formStatus.loading}>
+              {formStatus.loading ? 'Sending...' : 'Send Message'}
+            </button>
+            {formStatus.message ? (
+              <p className={`form-status ${formStatus.error ? 'error' : 'success'}`}>{formStatus.message}</p>
+            ) : null}
           </form>
         </section>
       </div>

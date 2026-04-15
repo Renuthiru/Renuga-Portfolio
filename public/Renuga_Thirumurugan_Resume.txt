@@ -1,0 +1,48 @@
+RENUGA THIRUMURUGAN
+LinkedIn: https://www.linkedin.com/in/renugat
+GitHub: https://github.com/Renuthiru
+Email: renugathiru08@gmail.com
+Location: Cuddalore, Tamil Nadu
+Phone: +91 8778305018
+
+PROFESSIONAL SUMMARY
+Aspiring AI Engineer with hands-on experience in artificial intelligence, machine learning concepts and data-driven application development.
+Proficient in Python, SQL and AI/ML frameworks, with experience building predictive models and intelligent systems from data preprocessing to deployment.
+Currently exploring Generative AI technologies including LLMs, Retrieval-Augmented Generation (RAG), AI agents and AI automation systems through self-driven projects.
+Passionate about developing scalable AI solutions that solve real-world problems while continuously learning emerging AI technologies.
+
+WORK EXPERIENCE
+Xerago - AI Engineer (Oct 2025 - Mar 2026)
+
+Project: Auto-Schema - AI-Powered API Schema Generator
+- Built an AI-assisted platform that analyzes React frontend codebases and automatically generates OpenAPI specifications.
+- Developed a Python-based multi-stage code analysis pipeline to extract models, props, hooks and API usage patterns.
+- Implemented schema normalization and automated API contract generation.
+- Implemented the developer interface using React, Vite, JavaScript/TypeScript for interactive schema visualization.
+- Utilized GenAI/LLM-assisted code analysis, JSON/YAML processing and Git-based workflow to automate schema generation.
+
+Project: Scalable OLAP Analytics Platform Modernization using ClickHouse, Meltano, dbt, Airflow
+- Led modernization of a legacy OLAP analytics platform by designing ELT architecture using Meltano, ClickHouse and dbt.
+- Consolidated 7 heterogeneous data sources (MySQL and PostgreSQL) into a scalable star-schema production warehouse.
+- Engineered incremental, dependency-aware Airflow DAGs for ingestion, dimension and fact pipelines.
+- Achieved 3x performance improvement (15 to 5 minutes) while ensuring 90% pipeline success rate and production stability.
+
+PROJECTS
+Intelligent Drowsiness Detection System using Deep Learning
+- Developed a deep learning model to detect drowsiness in real-time using computer vision techniques.
+- Implemented a timely alerting system to enhance road safety and reduce accident risks.
+
+EDUCATION
+2020 - 2024  B.E - Computer Science and Engineering, University College of Engineering, Villupuram (CGPA: 8.5)
+2020         HSC, St. Anne's Girls Higher Secondary School, Cuddalore (79%)
+2018         SSLC, St. Anne's Girls Higher Secondary School, Cuddalore (89%)
+
+SKILLS
+Programming & Web Development: Python, HTML, CSS, React
+Frameworks & Technologies: AI, ML, MCP, RAG, LLM, Deep Learning
+Data Tools: MySQL, ClickHouse, MS Excel, RESTful APIs, Git, dbt, Apache Airflow
+
+CERTIFICATIONS
+- Deloitte (via Forage) - Data Analytics Job Simulation
+- Besant Technologies - Python Programming
+- Great Learning - MS Excel

@@ -157,9 +157,6 @@ function HomePage() {
 
         <section id="about" className="panel">
           <p className="section-label">ABOUT ME</p>
-          <h2>
-            Turning Data Into <span>Intelligence</span>
-          </h2>
           <div className="about-grid">
             <div className="about-left">
               <p>
@@ -336,7 +333,7 @@ function HomePage() {
                   name="email"
                   value={formData.email}
                   onChange={handleInputChange}
-                  placeholder="your@email.com"
+                  placeholder="your@gmail.com"
                   required
                 />
               </label>
